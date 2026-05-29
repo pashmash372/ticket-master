@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db
+    username: tm_admin
+    password: tm_admin_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: "change_me_to_a_long_random_string_of_at_least_32_chars_!!"
+    access-token-seconds: 3600
+    refresh-token-seconds: 1209600
+    issuer: ticketmaster-user-service
+  internal:
+    token: "internal-shared-token-change-me"

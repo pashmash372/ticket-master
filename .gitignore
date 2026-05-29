@@ -1,0 +1,66 @@
+# ===== OS =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== IDEs =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ===== Maven / Java =====
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== Spring Boot / app runtime =====
+application-local.yml
+application-dev.yml
+application-prod.yml
+*.pid
+*.tmp
+
+# ===== Test / coverage / reports =====
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+coverage/
+**/test-output/
+
+# ===== Logs =====
+logs/
+*.out
+*.err
+
+# ===== Environment / secrets =====
+.env
+.env.*
+*.secret
+*.keystore
+*.p12
+
+# ===== Docker / local overrides =====
+docker-compose.override.yml
+
+# ===== Build artifacts =====
+build/
+out/
+
+# ===== Misc =====
+*.swp
+*.swo
+
+*.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
