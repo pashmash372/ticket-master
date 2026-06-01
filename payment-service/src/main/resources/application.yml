@@ -1,0 +1,38 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: tm_admin
+    password: tm_admin_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  internal:
+    token: "internal-shared-token-change-me"
+  provider:
+    razorpay:
+      base-url: "http://localhost:8099"
+      webhook-secret: "stub-webhook-secret-change-me-32chars"
+      provider-name: "razorpay"
+  booking:
+    base-url: "http://localhost:8082"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

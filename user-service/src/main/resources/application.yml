@@ -25,3 +25,12 @@ app:
     issuer: ticketmaster-user-service
   internal:
     token: "internal-shared-token-change-me"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

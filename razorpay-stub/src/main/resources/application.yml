@@ -1,0 +1,21 @@
+server:
+  port: 8099
+
+spring:
+  application:
+    name: razorpay-stub
+
+app:
+  webhook:
+    target-url: "http://localhost:8084/internal/v1/payments/webhook"
+    secret: "stub-webhook-secret-change-me-32chars"
+    delay-ms: 500
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

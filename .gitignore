@@ -64,3 +64,9 @@ out/
 *.ipr
 *.iws
 .vscode/
+
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store

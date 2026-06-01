@@ -30,6 +30,7 @@ public class JwtService {
     public String generateAccessToken(UUID userId, String email, String role) {
         Instant now = Instant.now();
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .issuer(issuer)
                 .subject(userId.toString())
                 .claims(Map.of("email", email, "role", role, "type", "access"))
@@ -42,6 +43,7 @@ public class JwtService {
     public String generateRefreshToken(UUID userId) {
         Instant now = Instant.now();
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .issuer(issuer)
                 .subject(userId.toString())
                 .claims(Map.of("type", "refresh"))
@@ -54,4 +56,6 @@ public class JwtService {
     public Claims parse(String token) {
         return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
     }
+
+
 }
